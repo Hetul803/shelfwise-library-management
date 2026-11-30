@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ShelfWise library management system">
+  <title>ShelfWise | Library Management</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" data-view="dashboard" aria-label="ShelfWise dashboard">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><strong>ShelfWise</strong><small>Library Management</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="books"><span>▤</span> Books</button>
+        <button class="nav-link" data-view="members"><span>♙</span> Members</button>
+        <button class="nav-link" data-view="categories"><span>◇</span> Categories</button>
+        <button class="nav-link" data-view="loans"><span>↗</span> Loans</button>
+      </nav>
+      <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API documentation ↗</a>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button id="menu-button" class="icon-button" aria-label="Open menu">☰</button>
+        <div>
+          <p class="eyebrow">STAFF WORKSPACE</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="status-indicator"><span></span> System online</div>
+      </header>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <section id="dashboard-view" class="view active">
+        <div class="welcome-row">
+          <div>
+            <h2>Library overview</h2>
+            <p>Live inventory, membership, and lending activity.</p>
+          </div>
+          <button class="primary" data-view="loans">+ New checkout</button>
+        </div>
+        <div id="stats" class="stat-grid" aria-label="Library statistics"></div>
+        <div class="panel">
+          <div class="panel-heading"><div><h3>Recent loans</h3><p>Latest checkout and return activity</p></div><button class="text-button" data-view="loans">View all</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Book</th><th>Member</th><th>Due date</th><th>Status</th></tr></thead><tbody id="recent-loans"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="books-view" class="view">
+        <div class="section-grid">
+          <div class="panel form-panel">
+            <div class="panel-heading"><div><h3 id="book-form-title">Add a book</h3><p>Record a title in the catalog</p></div></div>
+            <form id="book-form">
+              <input type="hidden" id="book-id">
+              <label>Title<input id="book-title" required maxlength="200" placeholder="Database System Concepts"></label>
+              <label>Author<input id="book-author" required maxlength="150" placeholder="Author name"></label>
+              <label>ISBN<input id="book-isbn" required minlength="3" maxlength="32" placeholder="9780078022159"></label>
+              <div class="form-row">
+                <label>Category<select id="book-category" required></select></label>
+                <label>Total copies<input id="book-copies" type="number" min="1" value="1" required></label>
+              </div>
+              <div class="form-actions"><button class="primary" type="submit">Save book</button><button class="secondary hidden" type="button" id="book-cancel">Cancel edit</button></div>
+            </form>
+          </div>
+          <div class="panel content-panel">
+            <div class="panel-heading stacked-mobile"><div><h3>Book catalog</h3><p id="book-count">Loading books...</p></div><label class="search"><span>⌕</span><input id="book-search" placeholder="Search title, author, or ISBN"></label></div>
+            <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Copies</th><th>Available</th><th></th></tr></thead><tbody id="books-table"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="members-view" class="view">
+        <div class="section-grid">
+          <div class="panel form-panel">
+            <div class="panel-heading"><div><h3 id="member-form-title">Add a member</h3><p>Create a library membership</p></div></div>
+            <form id="member-form">
+              <input type="hidden" id="member-id">
+              <label>Full name<input id="member-name" required maxlength="150" placeholder="Maya Johnson"></label>
+              <label>Email address<input id="member-email" type="email" required maxlength="254" placeholder="maya@example.com"></label>
+              <div class="form-actions"><button class="primary" type="submit">Save member</button><button class="secondary hidden" type="button" id="member-cancel">Cancel edit</button></div>
+            </form>
+          </div>
+          <div class="panel content-panel">
+            <div class="panel-heading"><div><h3>Members</h3><p id="member-count">Loading members...</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th></th></tr></thead><tbody id="members-table"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="categories-view" class="view">
+        <div class="section-grid">
+          <div class="panel form-panel">
+            <div class="panel-heading"><div><h3 id="category-form-title">Add a category</h3><p>Organize the book catalog</p></div></div>
+            <form id="category-form">
+              <input type="hidden" id="category-id">
+              <label>Category name<input id="category-name" required maxlength="100" placeholder="Computer Science"></label>
+              <div class="form-actions"><button class="primary" type="submit">Save category</button><button class="secondary hidden" type="button" id="category-cancel">Cancel edit</button></div>
+            </form>
+          </div>
+          <div class="panel content-panel">
+            <div class="panel-heading"><div><h3>Categories</h3><p id="category-count">Loading categories...</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Category ID</th><th></th></tr></thead><tbody id="categories-table"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="loans-view" class="view">
+        <div class="section-grid loans-grid">
+          <div class="panel form-panel">
+            <div class="panel-heading"><div><h3>Check out a book</h3><p>Loans are due in 14 days by default</p></div></div>
+            <form id="loan-form">
+              <label>Member<select id="loan-member" required></select></label>
+              <label>Available book<select id="loan-book" required></select></label>
+              <label>Due date<input id="loan-due" type="datetime-local"></label>
+              <button class="primary" type="submit">Check out book</button>
+            </form>
+          </div>
+          <div class="panel content-panel">
+            <div class="panel-heading stacked-mobile"><div><h3>Loan activity</h3><p id="loan-count">Loading loans...</p></div><div class="filters"><button class="filter active" data-loan-filter="all">All</button><button class="filter" data-loan-filter="active">Active</button><button class="filter" data-loan-filter="returned">Returned</button></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Book</th><th>Member</th><th>Borrowed</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody id="loans-table"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

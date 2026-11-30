@@ -1,0 +1,1 @@
+"""ShelfWise library management application."""
