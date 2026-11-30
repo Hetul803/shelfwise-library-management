@@ -4,6 +4,16 @@ ShelfWise is a compact database systems project for managing a library catalog, 
 
 **Repository:** https://github.com/Hetul803/shelfwise-library-management
 
+**Submission date:** November 30, 2026
+
+**Class presentation:** December 1, 2026
+
+## Runs locally and offline
+
+ShelfWise does not need Railway, Vercel, or any other deployment service. The browser, FastAPI server, and SQLite database all run on the same computer.
+
+Internet access is only needed the first time to clone the repository and install the Python packages. After setup, the application works offline at `http://127.0.0.1:8000`. SQLite saves the data in the local `shelfwise.db` file.
+
 ![ShelfWise dashboard](docs/screenshots/dashboard.jpg)
 
 ## Features
@@ -105,3 +115,15 @@ PRESENTATION_NOTES.md
 ## Design decisions
 
 SQLite keeps local setup simple while still supporting primary keys, foreign keys, uniqueness, checks, joins, and transactions. SQLAlchemy keeps the database operations readable and provides a reproducible schema. FastAPI serves both the interface and API, so the complete system runs with one command and without frontend build tools.
+
+## Professor guideline checklist
+
+| Guideline | Project evidence |
+| --- | --- |
+| Relational database system | Four related SQLite tables with keys and constraints |
+| Complete database design | ER diagram, relationship notes, SQL schema, and SQLAlchemy models |
+| Minimal functional frontend | Five simple staff views served by FastAPI |
+| Backend CRUD APIs | REST routes for books, categories, members, and loans |
+| Report | PDF with stack details, database design, UI screenshots, and repository URL |
+| GitHub recreation documentation | This README contains the complete setup and run commands |
+| Short class presentation | Six-slide deck and a simple speaking script |

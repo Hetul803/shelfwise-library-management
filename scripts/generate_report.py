@@ -52,7 +52,7 @@ def header(c, title, page):
 def footer(c):
     c.setStrokeColor(LINE)
     c.line(40, 34, W - 40, 34)
-    text(c, "Hetul Patel  |  Database Systems Project  |  November 2026", 40, 20, 8, MUTED)
+    text(c, "Hetul Patel  |  Database Systems Project  |  November 30, 2026", 40, 20, 8, MUTED)
 
 
 def title(c, value, subtitle=None):
@@ -128,8 +128,9 @@ def build():
     paragraph(c, "A relational database web application for managing books, categories, members, and lending activity.", 52, H - 374, 410, 13, colors.HexColor("#DCE6F5"), 19)
     text(c, "PROJECT REPORT", 52, 156, 10, colors.HexColor("#7FAAFF"), "Helvetica-Bold")
     text(c, "Hetul Patel", 52, 126, 16, colors.white, "Helvetica-Bold")
-    text(c, "Database Systems  |  November 2026", 52, 103, 10, colors.HexColor("#B7C5DB"))
-    text(c, "github.com/Hetul803/shelfwise-library-management", 52, 69, 9, colors.HexColor("#AFC6EA"))
+    text(c, "Submission: November 30, 2026", 52, 103, 10, colors.HexColor("#B7C5DB"))
+    text(c, "Class presentation: December 1, 2026", 52, 83, 10, colors.HexColor("#B7C5DB"))
+    text(c, "github.com/Hetul803/shelfwise-library-management", 52, 53, 9, colors.HexColor("#AFC6EA"))
     c.showPage()
 
     # Page 2
@@ -148,7 +149,7 @@ def build():
     c.setFillColor(LIGHT_BLUE)
     c.roundRect(44, 82, W - 88, 74, 10, stroke=0, fill=1)
     text(c, "Scope", 60, 134, 11, BLUE, "Helvetica-Bold")
-    paragraph(c, "The project deliberately uses one FastAPI process, one SQLite database, and a plain JavaScript frontend. It avoids authentication, deployment services, and frameworks that do not support the course objectives.", 60, 116, W - 120, 9, INK, 13)
+    paragraph(c, "The project runs entirely on one computer. It does not use Railway, Vercel, authentication, or frontend frameworks. After the Python packages are installed, the application works without internet access.", 60, 116, W - 120, 9, INK, 13)
     footer(c)
     c.showPage()
 
@@ -176,7 +177,7 @@ def build():
     c.line(376, 288, 428, 288)
     text(c, "REST + JSON", 190, 300, 8, BLUE, "Helvetica-Bold")
     text(c, "SQLAlchemy", 384, 300, 8, BLUE, "Helvetica-Bold")
-    y = section(c, "One-command operation", "Uvicorn starts the backend and serves the frontend at http://127.0.0.1:8000. The application creates missing tables during startup; the seed module adds realistic sample records.", 44, 195, W - 88)
+    y = section(c, "Local operation", "Uvicorn starts the backend and serves the frontend at http://127.0.0.1:8000. SQLite stores the data in a local file. The application does not need cloud deployment or internet access after setup.", 44, 195, W - 88)
     footer(c)
     c.showPage()
 
@@ -272,7 +273,7 @@ def build():
         "Running server checks for /, /docs, /api/health, and live dashboard data.",
         "Browser tests for catalog search, checkout, return, and responsive navigation.",
     ], 44, 491, 285, 9, 7)
-    y = section(c, "Conclusion", "ShelfWise satisfies the assignment with a complete relational design, a functional frontend, REST APIs, reproducible setup, realistic data, and verified behavior. The small architecture remains easy to demonstrate and explain in class.", 44, 205, W - 88)
+    y = section(c, "Conclusion", "ShelfWise satisfies the assignment with a complete relational design, a functional frontend, CRUD APIs, a reproducible local setup, and verified behavior. The small architecture is easy to demonstrate and explain in class.", 44, 205, W - 88)
     c.setFillColor(NAVY)
     c.roundRect(44, 70, W - 88, 70, 10, stroke=0, fill=1)
     text(c, "PUBLIC GITHUB REPOSITORY", 60, 116, 9, colors.HexColor("#8EB3F4"), "Helvetica-Bold")

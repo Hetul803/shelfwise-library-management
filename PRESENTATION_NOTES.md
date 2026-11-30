@@ -1,30 +1,64 @@
 # ShelfWise Presentation Notes
 
-Target length: 4-5 minutes
+Presentation date: December 1, 2026
 
-## Slide 1 - Project objective (35 seconds)
+Target length: about 4 minutes
 
-ShelfWise is a small library management system for staff. The goal was to show a complete relational database application, not just a database script. Staff can manage the catalog, members, categories, and loans in one local web application. The project is available at https://github.com/Hetul803/shelfwise-library-management.
+## One-sentence explanation
 
-## Slide 2 - Technologies and architecture (45 seconds)
+ShelfWise is a local library application that uses a relational database to connect books, categories, members, and loans.
 
-The browser uses plain HTML, CSS, and JavaScript. It sends JSON requests to a FastAPI server. FastAPI validates the input, applies the business rules, and uses SQLAlchemy to read and write SQLite. The same FastAPI process serves both the interface and the REST API, so the whole system starts with one Uvicorn command. FastAPI also creates the interactive `/docs` page.
+## Before class
 
-## Slide 3 - Relational database (50 seconds)
+Run these commands from the project folder:
 
-The schema has exactly four main tables. Categories has a one-to-many relationship with books. Books and members each have a one-to-many relationship with loans. Every table has a primary key. The loans table stores foreign keys for the selected book and member. Unique constraints protect category names, ISBNs, and member emails. SQLite foreign-key enforcement prevents broken references.
+```bash
+source .venv/bin/activate
+python -m app.seed
+uvicorn app.main:app --reload
+```
 
-## Slide 4 - Frontend features (45 seconds)
+Open `http://127.0.0.1:8000`. Keep `http://127.0.0.1:8000/docs` ready in another tab.
 
-The screenshots come from the running application. The dashboard calculates live totals from the database. The Books view supports search and full CRUD. Members and Categories provide simple add, edit, and delete forms. The Loans view lets staff choose a member and an available book, check it out, filter loan history, and return it. Success and error messages explain each result.
+## Slide 1 - What I built
 
-## Slide 5 - API and loan workflow (50 seconds)
+"My project is ShelfWise, a small library management system. Library staff can manage books, categories, members, and loans. The goal is to demonstrate a complete relational database application with a working frontend and backend."
 
-CRUD means create, read, update, and delete. ShelfWise exposes those operations as REST routes. During checkout, the server looks up the book and member, counts active loans for that book, compares the count with total copies, and creates the loan only when a copy is available. Returning a loan sets `returned_at`. A second return is rejected. The server also blocks inventory reductions below active loans.
+## Slide 2 - How it works
 
-## Slide 6 - Testing and conclusion (45 seconds)
+"The frontend uses plain HTML, CSS, and JavaScript. JavaScript sends requests to FastAPI. FastAPI uses SQLAlchemy to read and write the SQLite database. Everything runs on one computer, so the project does not need Railway, Vercel, or internet access after setup."
 
-Fourteen automated tests passed. They cover CRUD, relationships, uniqueness, invalid input, checkout, unavailable inventory, returns, dashboard statistics, protected deletes, and foreign-key enforcement. I also ran the real server and tested catalog search, checkout, return, and the responsive layout in a browser. The project can be recreated by installing `requirements.txt`, running `python -m app.seed`, and starting Uvicorn.
+## Slide 3 - Database design
+
+"The database has four tables. Categories contains book categories. Books stores each title and its inventory. Members stores library users. Loans connects one book with one member. Primary keys identify rows, and foreign keys connect the tables."
+
+## Slide 4 - Frontend demonstration
+
+"The dashboard shows live totals from the database. The Books, Members, and Categories pages provide CRUD forms. The Loans page checks out and returns books. All information shown on the screen comes from the SQLite database."
+
+## Slide 5 - CRUD and checkout
+
+"CRUD means create, read, update, and delete. The frontend calls REST API routes for these operations. During checkout, the server counts active loans for the selected book. If no copy is available, the server rejects the checkout. Returning a book sets the loan's return time."
+
+## Slide 6 - Testing and conclusion
+
+"Fourteen automated tests passed. I also tested search, checkout, return, and the responsive layout in a browser. The GitHub repository contains the source code, report, presentation, screenshots, and exact recreation steps."
+
+## Simple live demonstration
+
+1. Show the Dashboard and explain that the totals come from SQL queries.
+2. Open Books and search for `database`.
+3. Open Loans, choose a member and an available book, then check it out.
+4. Return the same book and show that availability increases again.
+5. Open `/docs` and point out the CRUD API routes.
+
+## Key terms to remember
+
+- **Relational database:** data stored in related tables.
+- **Primary key:** a unique ID for one row.
+- **Foreign key:** a field that connects a row to another table.
+- **CRUD:** create, read, update, and delete.
+- **API:** the routes used by the frontend to communicate with the backend.
 
 ## Likely professor questions
 
@@ -58,7 +92,11 @@ Available copies equal total copies minus active loans. Checkout returns HTTP 40
 
 ### Why SQLite instead of MySQL?
 
-SQLite supports the relational features needed here without a separate database server. That makes the classroom setup short and reproducible. A larger multi-user system could move to MySQL or PostgreSQL later.
+SQLite supports the relational features required by this project and does not need a separate database server. That makes the classroom demonstration simple.
+
+### Does the project need deployment or internet access?
+
+No. After the packages are installed, FastAPI and SQLite run locally on the same computer. The browser connects to `127.0.0.1`, not to a cloud service.
 
 ### How can the database be recreated?
 
